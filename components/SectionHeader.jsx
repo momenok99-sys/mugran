@@ -41,7 +41,7 @@ export default function SectionHeader({
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
-                fontWeight: 700,
+                fontWeight: 500,
                 color: 'var(--color-brand-blue)',
                 padding: '2px 6px',
                 borderRadius: '3px',
@@ -69,7 +69,7 @@ export default function SectionHeader({
         <h2
           style={{
             fontSize: 'clamp(2rem, 3.8vw, 3.4rem)',
-            fontWeight: 800,
+            fontWeight: 500,
             color: 'var(--color-brand-ink)',
             lineHeight: isRTL ? 1.35 : 1.12,
             letterSpacing: isRTL ? 'normal' : '-0.025em',

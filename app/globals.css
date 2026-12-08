@@ -1,4 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/cairo/Cairo-Arabic.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EEFF;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/cairo/Cairo-LatinExt.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: url('/fonts/cairo/Cairo-Latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @font-face {
   font-family: 'Aeonik TRIAL';
@@ -8,20 +33,14 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Aeonik TRIAL';
-  src: local('Aeonik TRIAL Bold'), url('/fonts/aeonik-trial/New%20Aeonik%20Trials/AeonikTRIAL-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
+  --spacing-unit: 8px;
+  --media-radius: 16px;
   /* MUGRAN Navy System */
   --color-navy: #0B1136;
   --color-navy-dark: #070B24;
   --color-navy-hover: #141D4E;
-  --color-brand-blue: #2A4A9F;
+  --color-brand-blue: #315DFF;
   --color-brand-blue-hover: #1E377D;
   --color-white: #FFFFFF;
 
@@ -41,6 +60,27 @@
   --font-sans: 'Aeonik TRIAL', 'Arial', sans-serif;
   --font-arabic: var(--font-cairo);
   --font-mono: 'Space Mono', monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --text-display: clamp(3.15rem, 7.4vw, 7.5rem);
+  --text-section: clamp(2.25rem, 5vw, 5.125rem);
+  --text-subheading: clamp(1.5rem, 2.7vw, 2.85rem);
+  --text-lead: clamp(1.1875rem, 1.6vw, 1.625rem);
+  --tracking-display: -.034em;
+  --tracking-heading: -.022em;
+  --leading-body: 1.56;
+  --leading-display: 1.06;
+  --leading-heading: 1.18;
+  font-synthesis-weight: none;
+}
+
+:root[lang="ar"] {
+  --tracking-display: normal;
+  --tracking-heading: normal;
+  --leading-body: 1.72;
+  --leading-display: 1.25;
+  --leading-heading: 1.35;
 }
 
 * {
@@ -53,6 +93,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  overflow-x: clip;
   background-color: var(--bg-page);
   color: var(--color-navy);
   font-family: var(--font-cairo);
@@ -68,8 +110,9 @@ body {
   min-height: 100vh;
   background-color: var(--bg-page);
   color: var(--color-navy);
-  line-height: 1.5;
-  overflow-x: hidden;
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  overflow-x: clip;
   position: relative;
   font-family: var(--font-cairo);
 }
@@ -78,12 +121,23 @@ html[dir="ltr"] body {
   font-family: var(--font-sans);
 }
 
+h1, h2, h3, h4, h5, h6 {
+  min-width: 0;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+h1 { line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+b, strong, th { font-weight: var(--weight-semibold); }
+
 .agency-nav[dir="rtl"] nav a,
 .agency-nav[dir="rtl"] .language,
 .agency-nav[dir="rtl"] .nav-project,
 .agency-nav[dir="rtl"] .agency-drawer a {
   font-family: var(--font-cairo) !important;
-  font-weight: 600 !important;
+  font-weight: var(--weight-medium) !important;
   letter-spacing: 0 !important;
 }
 
@@ -149,7 +203,6 @@ a {
 }
 
 button {
-  font-family: var(--font-cairo);
   cursor: pointer;
   border: none;
   background: none;
@@ -162,6 +215,8 @@ select {
   font: inherit;
 }
 
+button, nav a { font-weight: var(--weight-medium); }
+
 /* Arabic is a document-level typography mode, not a collection of component overrides. */
 html[lang="ar"],
 html[lang="ar"] body {
@@ -172,7 +227,15 @@ html[lang="ar"] body *,
 html[lang="ar"] body *::before,
 html[lang="ar"] body *::after {
   font-family: var(--font-cairo) !important;
-  letter-spacing: normal;
+  letter-spacing: normal !important;
+}
+
+html[lang="ar"] body [lang="en"] { font-family: var(--font-sans) !important; }
+html[lang="en"] body [lang="ar"] { font-family: var(--font-cairo); letter-spacing: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* ScrollTrigger can restore native smooth scrolling as an inline style after a refresh. */
+  html { scroll-behavior: auto !important; }
 }
 
 /* Custom Scrollbar */

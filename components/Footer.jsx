@@ -1,100 +1,45 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaTiktok,
-  FaWhatsapp,
-} from 'react-icons/fa6';
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok, FaWhatsapp } from 'react-icons/fa6';
 import { useLanguage } from '../context/LanguageContext';
-import { siteContent } from '../data/content';
 import { businessIdentity } from '../lib/businessIdentity';
 import { socialLinks } from './socialLinks';
-import './FooterPro.css';
-import './FooterMicro.css';
+import { siteNavigation } from './siteNavigation';
+import './MugranFooter.css';
 
-const icons = {
-  Instagram: FaInstagram,
-  TikTok: FaTiktok,
-  LinkedIn: FaLinkedinIn,
-  Facebook: FaFacebookF,
-  WhatsApp: FaWhatsapp,
-};
-
-export function SocialIcon({ name }) {
-  const Icon = icons[name];
-  return Icon ? <Icon aria-hidden="true" /> : null;
-}
+const icons = { Instagram: FaInstagram, TikTok: FaTiktok, LinkedIn: FaLinkedinIn, Facebook: FaFacebookF, WhatsApp: FaWhatsapp };
 
 export default function Footer() {
-  const { lang, toggleLang, isRTL } = useLanguage();
-  const t = siteContent[lang].footer;
-  const [navigation, capabilities] = t.columns;
-
-  const local = (href) => (
-    isRTL
-      ? (href === '/' ? '/ar' : `/ar${href.replace(/^\/ar/, '')}`)
-      : (href === '/' ? '/' : `/en${href.replace(/^\/ar/, '')}`)
-  );
-
-  const Links = ({ column }) => (
-    <div className="footer-links">
-      <h4>{column.title}</h4>
-      {column.links.map((link) => (
-        <Link key={link.label} href={local(link.href)}>{link.label}</Link>
-      ))}
-    </div>
-  );
-
+  const { lang, isRTL, toggleLang } = useLanguage();
+  const t = siteNavigation[lang];
   return (
-    <footer className="ms-footer">
-      <div className="footer-shell">
-        <div className="footer-main">
-          <div className="footer-brand">
-            <Link href={isRTL ? '/ar' : '/'} className="footer-logo">
-              <img
-                src={isRTL ? '/arlogo.svg' : '/H Logo.svg'}
-                alt="Mugran"
-                style={{ filter: 'brightness(0) invert(1)' }}
-              />
+    <footer className="mg-footer" dir={isRTL ? 'rtl' : 'ltr'}>
+      <div className="mg-footer-inner">
+        <div className="mg-footer-main">
+          <div className="mg-footer-identity">
+            <Link href={isRTL ? '/ar' : '/'} aria-label={t.home} className="mg-footer-logo">
+              <img src={isRTL ? '/arlogo.svg' : '/H Logo.svg'} alt="" width="206" height="63" />
             </Link>
-            <p>{t.type} · {t.location}</p>
-            <p className="footer-quote">“{t.quote}”</p>
+            <p>{isRTL ? 'وكالة إبداعية مستقلة في دبي.' : 'Independent creative agency in Dubai.'}</p>
+            <a className="mg-footer-email" href={'mailto:' + businessIdentity.email} dir="ltr">{businessIdentity.email}</a>
           </div>
-
-          <Links column={navigation} />
-          <Links column={capabilities} />
-
-          <div className="footer-connect">
-            <h4>{isRTL ? 'تواصل واجتماعي' : 'CONTACT & SOCIAL'}</h4>
-            <a className="footer-email" href={`mailto:${businessIdentity.email}`}>
-              {businessIdentity.email}
-            </a>
-            <div className="footer-socials">
-              {socialLinks.map(({ name, href, ariaLabel }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={ariaLabel}
-                  title={name}
-                >
-                  <SocialIcon name={name} />
-                </a>
-              ))}
-            </div>
-          </div>
+          <nav aria-label={isRTL ? 'روابط الموقع' : 'Footer navigation'} className="mg-footer-navigation">
+            {t.pages.map(([label, href]) => <Link key={href} href={'/' + lang + href}>{label}</Link>)}
+          </nav>
+          <nav aria-label={t.serviceMenu} className="mg-footer-navigation">
+            {t.services.map(([label, href]) => <Link key={href} href={'/' + lang + href}>{label}</Link>)}
+          </nav>
         </div>
-
-        <div className="footer-bottom">
-          <span>{t.legal}</span>
-          <button onClick={toggleLang}>
-            <span aria-hidden="true">◎</span>
-            {lang === 'en' ? 'العربية' : 'EN'}
-          </button>
+        <div className="mg-footer-end">
+          <span>{isRTL ? '© مُقرن الإبداعية ' : '© Mugran Creative '}{new Intl.NumberFormat(lang, { useGrouping: false }).format(new Date().getFullYear())}</span>
+          <div className="mg-footer-social">
+            {socialLinks.map(({ name, href }) => {
+              const Icon = icons[name];
+              return <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={isRTL ? 'مُقرن على ' + name : 'Mugran on ' + name} title={name}><Icon aria-hidden="true" /></a>;
+            })}
+          </div>
+          <button type="button" className="mg-footer-language" lang={isRTL ? 'en' : 'ar'} onClick={toggleLang}>{isRTL ? 'English' : 'العربية'}</button>
         </div>
       </div>
     </footer>

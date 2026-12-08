@@ -89,7 +89,7 @@ export default function ImagePlaceholder({
           style={{
             fontSize: '0.72rem',
             fontFamily: 'var(--font-mono)',
-            fontWeight: 700,
+            fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.1em',
             color: 'var(--text-secondary)',
@@ -111,7 +111,7 @@ export default function ImagePlaceholder({
             padding: '4px 10px',
             borderRadius: '4px',
             fontSize: '0.7rem',
-            fontWeight: 700,
+            fontWeight: 500,
             fontFamily: 'var(--font-mono)',
             color: 'var(--color-brand-ink)',
             letterSpacing: '0.08em',

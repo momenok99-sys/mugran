@@ -1,0 +1,112 @@
+.home-services {
+  --services-ink: #0d0e10;
+  --services-white: #f7f5ef;
+  --services-amber: #d19a58;
+  --services-line: #3b3e45;
+  background: var(--services-ink);
+  color: var(--services-white);
+  padding-block: clamp(65px, 8.4vw, 138px);
+}
+
+.home-chapters .home-services h2 {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  color: var(--services-amber);
+  letter-spacing: normal;
+  margin-block-end: 23px;
+}
+
+.home-service-index { position: relative; border-block-start: 1px solid var(--services-line); }
+.home-service-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(28px,.22fr) minmax(0,1.24fr) minmax(0,.94fr) minmax(0,.95fr) 30px;
+  align-items: center;
+  gap: clamp(12px, 1.9vw, 30px);
+  min-height: 164px;
+  padding-block: 22px;
+  border-block-end: 1px solid var(--services-line);
+  color: var(--services-white);
+}
+
+.home-service-row > :not(.home-service-graphic) { position: relative; z-index: 1; }
+.home-service-number { align-self: start; color: var(--services-amber); font-size: 15px; font-variant-numeric: tabular-nums; }
+.home-service-title {
+  color: var(--services-white);
+  font-size: clamp(2.7rem, 5.75vw, 6rem);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  transition: color .32s ease, translate .45s cubic-bezier(.16,1,.3,1);
+}
+[dir="rtl"] .home-service-title { font-size: clamp(2.65rem, 4.9vw, 5.1rem); line-height: 1.24; }
+.home-service-copy { display: grid; gap: 8px; }
+.home-service-copy > span { color: var(--services-amber); font-size: clamp(1.0625rem, 1.5vw, 1.35rem); }
+.home-service-copy small { color: #ccd0d6; font-size: 16px; line-height: 1.5; }
+.home-service-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.home-service-tags span { padding: 4px 8px; border: 1px solid var(--services-line); color: #ccd0d6; font-size: 14px; }
+.home-chapters .home-service-graphic {
+  position: absolute;
+  inset-inline-end: 6%;
+  inset-block-start: 50%;
+  width: clamp(98px, 10vw, 150px);
+  height: auto;
+  transform: translate(14px, -44%) rotate(-8deg) scale(.92);
+  opacity: 0;
+  transition: transform .48s cubic-bezier(.16,1,.3,1), opacity .32s ease;
+  pointer-events: none;
+}
+.home-chapters .home-service-graphic-panels { width: clamp(124px, 13vw, 196px); }
+.home-service-arrow { width: 24px; height: 24px; }
+[dir="rtl"] .home-service-arrow, [dir="rtl"] .home-service-explore svg { transform: scaleX(-1); }
+
+.home-service-row:focus-visible { color: #fff; }
+.studio-home .home-service-row:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.home-service-row:focus-visible .home-service-graphic { opacity: .3; transform: translate(0, -50%); }
+
+.home-service-explore {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: var(--color-brand-blue);
+  color: var(--color-white);
+  display: none;
+  place-content: center;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.home-service-explore svg { width: 15px; height: 15px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-service-index:has(.home-service-row:hover) .home-service-row:not(:hover) .home-service-title { color: #a1a4aa; }
+  .home-service-row:hover .home-service-title { color: #fff; }
+  .home-service-row:hover .home-service-graphic { opacity: .3; transform: translate(0, -50%); }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-service-explore { display: grid; }
+  .home-service-index[data-pointer="active"] .home-service-explore { opacity: 1; }
+  .home-service-row:hover .home-service-title { translate: 8px 0; }
+  [dir="rtl"] .home-service-row:hover .home-service-title { translate: -8px 0; }
+}
+@media (max-width: 900px) {
+  .home-service-row {
+    grid-template-columns: 26px minmax(0, 1fr) 26px;
+    min-height: 0;
+    row-gap: 13px;
+    padding-block: 25px;
+  }
+  .home-service-title { font-size: clamp(2.4rem, 9vw, 4.85rem); }
+  .home-service-copy, .home-service-tags { grid-column: 2; }
+  .home-service-arrow { grid-column: 3; grid-row: 1; }
+  .home-chapters .home-service-graphic { display: none; }
+}

@@ -11,7 +11,7 @@ export default function MugranLogo({ className = '', variant = 'dark', showText 
       {/* Brand Text (RTL: right of emblem, or LTR) */}
       {showText && (
         <div className="flex flex-col text-right leading-tight select-none">
-          <span className="font-extrabold text-[1.1rem] tracking-tight text-[#141b34] group-hover:text-[#233e86] transition-colors">
+          <span className="font-medium text-[1.1rem] tracking-tight text-[#141b34] group-hover:text-[#233e86] transition-colors">
             وكالة مُقرَن
           </span>
           <span className="font-semibold text-[0.8rem] text-[#233e86] tracking-wider">

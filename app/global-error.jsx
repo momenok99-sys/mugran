@@ -34,7 +34,7 @@ export default function GlobalError({ error, reset }) {
             textAlign: 'center',
           }}
         >
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '0.75rem' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 500, marginBottom: '0.75rem' }}>
             حدث خطأ في النظام
           </h2>
           <p style={{ color: '#64748B', marginBottom: '2rem', lineHeight: 1.6 }}>
@@ -48,7 +48,7 @@ export default function GlobalError({ error, reset }) {
               padding: '10px 24px',
               borderRadius: '4px',
               fontSize: '15px',
-              fontWeight: 700,
+              fontWeight: 500,
               cursor: 'pointer',
               border: 'none',
             }}

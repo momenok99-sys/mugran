@@ -33,7 +33,7 @@ export default function MagneticButton({
     padding: isRTL ? '0.75rem 1.6rem 0.75rem 0.85rem' : '0.75rem 0.85rem 0.75rem 1.6rem',
     borderRadius: '9999px',
     fontSize: '0.85rem',
-    fontWeight: 700,
+    fontWeight: 500,
     letterSpacing: isRTL ? 'normal' : '0.08em',
     textTransform: 'uppercase',
     textDecoration: 'none',

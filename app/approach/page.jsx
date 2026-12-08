@@ -1,3 +1,5 @@
-'use client';
-import MugranStudio from '../../components/MugranStudio';
-export default function ApproachPage(){return <MugranStudio page="approach"/>}
+import { Approach } from '../../components/StudioPages';
+
+export default function ApproachPage() {
+  return <Approach />;
+}

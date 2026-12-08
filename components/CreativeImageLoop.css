@@ -1,0 +1,36 @@
+.creative-loop {
+  --creative-gap: 16px;
+  --creative-frame-height: clamp(220px, 27vw, 408px);
+}
+.creative-loop-viewport { overflow-x: auto; overflow-y: hidden; }
+.creative-loop-viewport:focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: -2px; }
+.creative-loop-viewport[data-animated] { overflow: clip; }
+.creative-loop-viewport[data-animated] .creative-loop-track { will-change: transform; }
+.creative-loop-track { display: flex; width: max-content; }
+.creative-loop-strip {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--creative-gap);
+  padding-inline-end: var(--creative-gap);
+}
+.creative-loop-viewport:not([data-animated]) .creative-loop-strip[aria-hidden="true"] { display: none; }
+.home-chapters .creative-loop-strip img {
+  display: block;
+  width: auto;
+  height: var(--creative-frame-height);
+  max-width: none;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+}
+.creative-loop-controls { display: flex; justify-content: flex-end; }
+.creative-loop-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-block-start: 5px;
+  color: var(--color-navy);
+  font-size: 16px;
+}
+.creative-loop-controls button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.creative-loop-controls svg { width: 17px; height: 17px; }

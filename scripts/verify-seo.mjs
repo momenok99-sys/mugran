@@ -9,7 +9,7 @@ const officialProfiles = [
   'https://www.facebook.com/profile.php?id=61594199871461',
 ];
 const whatsapp = 'https://wa.me/971502675375';
-const paths = ['/', '/about', '/approach', '/services', '/services/brand', '/services/web', '/services/creative', '/contact'];
+const paths = ['/', '/work', '/about', '/approach', '/services', '/services/brand', '/services/web', '/services/creative', '/contact', '/work/savy', '/work/caleums', '/work/angels-share', '/work/handbag'];
 const canonicalRoutes = paths.flatMap((path) => [path === '/' ? '/' : `/en${path}`, `/ar${path === '/' ? '' : path}`]);
 const titles = new Set();
 const descriptions = new Set();
@@ -84,9 +84,13 @@ for (const [alias, canonical] of [['/en', '/'], ['/about', '/en/about'], ['/serv
   assert.match(html, /<meta name="robots" content="noindex, follow"/, `${alias} noindex alias`);
 }
 
-for (const route of ['/work', '/en/work', '/ar/work']) {
-  const html = await (await fetch(`${origin}${route}`)).text();
-  assert.ok(html.includes('<meta name="robots" content="noindex, follow"'), `${route} noindex while empty`);
+const retired = await fetch(`${origin}/launch`);
+assert.equal(retired.status, 404, 'retired offer page');
+
+for (const language of ['en', 'ar']) {
+  const missingProject = await fetch(`${origin}/${language}/work/does-not-exist`);
+  assert.equal(missingProject.status, 404, `${language} unknown project status`);
+  assert.doesNotMatch(await missingProject.text(), /<link rel="canonical"/, `${language} unknown project canonical`);
 }
 
 const missing = await fetch(`${origin}/en/does-not-exist`);
@@ -99,9 +103,8 @@ const robots = await (await fetch(`${origin}/robots.txt`)).text();
 assert.match(robots, /User-Agent: \*/);
 assert.match(robots, /Sitemap: https:\/\/www\.mugranagency\.com\/sitemap\.xml/);
 const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, canonicalRoutes.length + 1, 'sitemap URL count including launch');
-assert.ok(sitemap.includes(`<loc>${site}/launch</loc>`), 'launch in sitemap');
+assert.equal((sitemap.match(/<loc>/g) || []).length, canonicalRoutes.length, 'sitemap URL count');
+assert.ok(!sitemap.includes('/launch</loc>'), 'retired offer excluded from sitemap');
 for (const route of canonicalRoutes) assert.ok(sitemap.includes(`<loc>${site}${route}</loc>`), `${route} in sitemap`);
-assert.ok(!sitemap.includes('/work</loc>'), 'empty work pages excluded');
 
 console.log(`Validated ${canonicalRoutes.length} canonical routes, ${internalLinks.size} internal link targets, 3 aliases, robots and sitemap.`);

@@ -1,143 +1,150 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { FiArrowUpRight, FiX } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
+import { businessIdentity } from '../lib/businessIdentity';
 import './ProjectModal.css';
 
 const content = {
   en: {
-    eyebrow: 'START A CONVERSATION',
-    title: 'WHAT NEEDS\nTO CHANGE?',
-    intro: "You don't need a perfect brief. Start with the problem.",
-    context: 'WHAT NEEDS TO CHANGE?',
-    contextHint: "You don't need a perfect brief. Start with the problem.",
-    placeholder: "Tell us what's not working, what you're planning, or what you want to improve...",
-    help: 'HOW CAN WE HELP?', contact: 'CONTACT DETAILS', budget: 'APPROXIMATE BUDGET', timing: 'WHEN WOULD YOU LIKE TO START?',
-    name: 'NAME *', company: 'COMPANY', email: 'EMAIL *', phone: 'PHONE / WHATSAPP (OPTIONAL)',
-    submit: 'START A CONVERSATION', reassurance: 'We usually reply within one business day.',
-    successTitle: 'YOUR MESSAGE IS READY.', successCopy: 'A ready-to-send email to info@mugranagency.com has opened for you.', close: 'CLOSE',
-    errors: { change: 'Tell us a little about what needs to change.', name: 'Please enter your name.', email: 'Please enter a valid email address.' },
-    serviceOptions: [['brand', 'Brand'], ['web', 'Web & Digital'], ['creative', 'Creative'], ['ongoing', 'Ongoing Creative Support'], ['unsure', 'Not sure yet']],
-    budgetOptions: [['5-10', 'AED 5–10K'], ['10-20', 'AED 10–20K'], ['20-40', 'AED 20–40K'], ['40+', 'AED 40K+'], ['unsure', 'Not sure yet']],
-    timingOptions: [['asap', 'As soon as possible'], ['month', 'Within a month'], ['months', '1–3 months'], ['exploring', 'Just exploring']],
+    title: 'Start a project',
+    context: 'What are you working on?',
+    placeholder: 'A new identity, a website, an upcoming campaign…',
+    help: 'What do you need?', contact: 'Your details', budget: 'Approximate budget', timing: 'When would you like to start?',
+    name: 'Name', company: 'Company', email: 'Email', phone: 'Phone or WhatsApp',
+    submit: 'Open email draft', reassurance: 'Your brief opens in your email app.',
+    successTitle: 'Your brief is ready', successCopy: 'Review the draft in your email app and send it to our studio.', reopen: 'Open the email draft again', close: 'Close', optional: 'optional',
+    errors: { change: 'Tell us a little about the project.', name: 'Enter your name.', email: 'Enter a valid email address.' },
+    serviceOptions: [['brand', 'Brand identity'], ['web', 'Web design'], ['creative', 'Creative direction'], ['ongoing', 'Ongoing creative support'], ['unsure', 'Still exploring']],
+    budgetOptions: [['5-10', 'AED 5–10K'], ['10-20', 'AED 10–20K'], ['20-40', 'AED 20–40K'], ['40+', 'AED 40K+'], ['unsure', 'Undecided']],
+    timingOptions: [['asap', 'As soon as possible'], ['month', 'Within a month'], ['months', 'In 1–3 months'], ['exploring', 'Still exploring']],
   },
   ar: {
-    eyebrow: 'ابدأ محادثة',
-    title: 'ما الذي يحتاج\nإلى أن يتغيــــــــر؟',
-    intro: 'لا تحتاج إلى brief مكتمل. ابدأ بالمشكلة.',
-    context: 'ما الذي يحتاج إلى أن يتغيــــــــر؟',
-    contextHint: 'لا تحتاج إلى brief مكتمل. ابدأ بالمشكلة.',
-    placeholder: 'أخبرنا بما لا يعمل، أو ما الذي تخطط له، أو ما تريد تطويره...',
-    help: 'كيف يمكن أن نساعد؟', contact: 'بيانات التواصل', budget: 'الميزانية التقريبية', timing: 'متى ترغب في البدء؟',
-    name: 'الاسم *', company: 'الشركة', email: 'البريد الإلكتروني *', phone: 'الهاتف / واتساب (اختياري)',
-    submit: 'ابدأ محادثة', reassurance: 'عادةً نرد خلال يوم عمل واحد.',
-    successTitle: 'رسالتك جاهزة للإرسال.', successCopy: 'فُتحت رسالة جاهزة إلى info@mugranagency.com في بريدك.', close: 'إغلاق',
-    errors: { change: 'أخبرنا قليلاً عمّا يحتاج إلى التغيّر.', name: 'يرجى إدخال الاسم.', email: 'يرجى إدخال بريد إلكتروني صحيح.' },
-    serviceOptions: [['brand', 'العلامة'], ['web', 'الويب والتجارب الرقمية'], ['creative', 'الإبداع'], ['ongoing', 'دعم إبداعي مستمر'], ['unsure', 'لست متأكداً بعد']],
-    budgetOptions: [['5-10', '5–10 آلاف درهم'], ['10-20', '10–20 ألف درهم'], ['20-40', '20–40 ألف درهم'], ['40+', '40 ألف درهم فأكثر'], ['unsure', 'لست متأكداً بعد']],
-    timingOptions: [['asap', 'في أقرب وقت'], ['month', 'خلال شهر'], ['months', 'خلال 1–3 أشهر'], ['exploring', 'أستكشف حالياً']],
+    title: 'ابدأ مشروعك',
+    context: 'ما المشروع الذي تعمل عليه؟',
+    placeholder: 'هوية جديدة، موقع إلكتروني، حملة قادمة…',
+    help: 'ماذا تحتاج؟', contact: 'بياناتك', budget: 'الميزانية التقريبية', timing: 'متى ترغب في البدء؟',
+    name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني', phone: 'الهاتف أو واتساب',
+    submit: 'افتح مسودة البريد', reassurance: 'تفتح تفاصيل المشروع في تطبيق بريدك.',
+    successTitle: 'مسودة مشروعك جاهزة', successCopy: 'راجع المسودة في تطبيق بريدك وأرسلها إلى الاستوديو.', reopen: 'افتح مسودة البريد مجدداً', close: 'إغلاق', optional: 'اختياري',
+    errors: { change: 'أخبرنا قليلاً عن المشروع.', name: 'أدخل اسمك.', email: 'أدخل بريداً إلكترونياً صالحاً.' },
+    serviceOptions: [['brand', 'الهوية البصرية'], ['web', 'تصميم المواقع'], ['creative', 'التوجيه الإبداعي'], ['ongoing', 'دعم إبداعي مستمر'], ['unsure', 'ما زلت أستكشف']],
+    budgetOptions: [['5-10', '٥–١٠ آلاف درهم'], ['10-20', '١٠–٢٠ ألف درهم'], ['20-40', '٢٠–٤٠ ألف درهم'], ['40+', 'أكثر من ٤٠ ألف درهم'], ['unsure', 'لم أحدد بعد']],
+    timingOptions: [['asap', 'في أقرب وقت'], ['month', 'خلال شهر'], ['months', 'خلال شهر إلى ثلاثة أشهر'], ['exploring', 'ما زلت أستكشف']],
   },
 };
 
-export default function ProjectModal() {
-  const { lang, isRTL, isModalOpen, closeProjectModal, activeChallenge } = useLanguage();
-  const locale = lang === 'ar' ? 'ar' : 'en';
-  const t = content[locale];
-  const [services, setServices] = useState([]);
+function Choices({ options, value, onChange }) {
+  return <div className="project-choices">{options.map(([id, label]) => (
+    <button type="button" key={id} onClick={() => onChange(id)} aria-pressed={Array.isArray(value) ? value.includes(id) : id === value}>{label}</button>
+  ))}</div>;
+}
+
+function ProjectEnquiry({ lang, close, challenge }) {
+  const t = content[lang];
+  const isRTL = lang === 'ar';
+  const [services, setServices] = useState(() => t.serviceOptions.some(([id]) => id === challenge) ? [challenge] : []);
   const [budget, setBudget] = useState('');
   const [timing, setTiming] = useState('');
-  const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState('');
   const [errors, setErrors] = useState({});
-  const closeRef = useRef(null);
+  const dialog = useRef(null);
+  const success = useRef(null);
 
   useEffect(() => {
-    if (!isModalOpen) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const onKeyDown = (event) => event.key === 'Escape' && closeProjectModal();
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isModalOpen, closeProjectModal]);
+    const node = dialog.current;
+    node.showModal();
+    return () => node.close();
+  }, []);
+  useEffect(() => { if (draft) success.current?.focus(); }, [draft]);
 
-  useEffect(() => {
-    if (!activeChallenge) return;
-    const selected = { brand: 'brand', web: 'web', creative: 'creative' }[activeChallenge];
-    if (selected) setServices([selected]);
-  }, [activeChallenge]);
-
-  if (!isModalOpen) return null;
-
-  const labelFor = (options, value) => options.find(([id]) => id === value)?.[1] || (locale === 'ar' ? 'غير محدد' : 'Not specified');
   const toggleService = (value) => {
     setServices((current) => {
       if (value === 'unsure') return current.includes(value) ? [] : ['unsure'];
-      const withoutUnsure = current.filter((item) => item !== 'unsure');
-      return withoutUnsure.includes(value) ? withoutUnsure.filter((item) => item !== value) : [...withoutUnsure, value];
+      const selected = current.filter((item) => item !== 'unsure');
+      return selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value];
     });
-  };
-  const validate = (data) => {
-    const next = {};
-    if (!data.get('change')?.trim()) next.change = t.errors.change;
-    if (!data.get('name')?.trim()) next.name = t.errors.name;
-    if (!/^\S+@\S+\.\S+$/.test(data.get('email')?.trim() || '')) next.email = t.errors.email;
-    setErrors(next);
-    return Object.keys(next).length === 0;
   };
   const submit = (event) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    if (!validate(data)) return;
-    const selectedServices = services.map((value) => labelFor(t.serviceOptions, value)).join(locale === 'ar' ? '، ' : ', ') || (locale === 'ar' ? 'غير محدد' : 'Not specified');
-    const message = locale === 'ar'
-      ? `الاسم: ${data.get('name')}\nالشركة: ${data.get('company') || 'غير مذكور'}\nالبريد الإلكتروني: ${data.get('email')}\nالهاتف / واتساب: ${data.get('phone') || 'غير مذكور'}\n\nما الذي يحتاج إلى أن يتغيّر؟\n${data.get('change')}\n\nكيف يمكن أن نساعد؟ ${selectedServices}\nالميزانية التقريبية: ${budget ? labelFor(t.budgetOptions, budget) : 'غير محددة'}\nالتوقيت: ${timing ? labelFor(t.timingOptions, timing) : 'غير محدد'}`
-      : `Name: ${data.get('name')}\nCompany: ${data.get('company') || 'Not provided'}\nEmail: ${data.get('email')}\nPhone / WhatsApp: ${data.get('phone') || 'Not provided'}\n\nWhat needs to change?\n${data.get('change')}\n\nHow can we help? ${selectedServices}\nApproximate budget: ${budget ? labelFor(t.budgetOptions, budget) : 'Not specified'}\nTiming: ${timing ? labelFor(t.timingOptions, timing) : 'Not specified'}`;
-    window.location.href = `mailto:info@mugranagency.com?subject=${encodeURIComponent(locale === 'ar' ? 'محادثة جديدة عبر مُقرن' : 'New conversation via Mugran')}&body=${encodeURIComponent(message)}`;
-    setSent(true);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const invalid = {};
+    if (!data.get('change')?.trim()) invalid.change = t.errors.change;
+    if (!data.get('name')?.trim()) invalid.name = t.errors.name;
+    if (!data.get('email')?.trim() || !form.elements.email.validity.valid) invalid.email = t.errors.email;
+    setErrors(invalid);
+    if (Object.keys(invalid).length) {
+      form.elements[Object.keys(invalid)[0]].focus();
+      return;
+    }
+
+    const labelFor = (options, value) => options.find(([id]) => id === value)?.[1];
+    const lines = [
+      [t.name, data.get('name')], [t.company, data.get('company')], [t.email, data.get('email')], [t.phone, data.get('phone')],
+      [t.context, data.get('change')], [t.help, services.map((id) => labelFor(t.serviceOptions, id)).join(isRTL ? '، ' : ', ')],
+      [t.budget, labelFor(t.budgetOptions, budget)], [t.timing, labelFor(t.timingOptions, timing)],
+    ];
+    const message = lines.filter(([, value]) => value).map(([key, value]) => key + '\n' + value).join('\n\n');
+    const subject = isRTL ? 'مشروع جديد مع مُقرن' : 'New project with Mugran';
+    const url = 'mailto:' + businessIdentity.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+    setDraft(url);
+    window.location.href = url;
   };
 
-  const ChoiceGroup = ({ options, value, onChange, multiple = false }) => (
-    <div className="project-chips">
-      {options.map(([id, label]) => {
-        const selected = multiple ? value.includes(id) : value === id;
-        return <button type="button" className={selected ? 'is-selected' : ''} key={id} onClick={() => onChange(id)} aria-pressed={selected}>{label}</button>;
-      })}
-    </div>
-  );
+  const field = (name, required = false) => ({
+    name, id: 'project-' + name, required,
+    'aria-invalid': errors[name] ? true : undefined, 'aria-describedby': errors[name] ? 'project-error-' + name : undefined,
+    onChange: () => { if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined })); },
+  });
+  const error = (name) => errors[name] && <span role="alert" className="project-error" id={'project-error-' + name}>{errors[name]}</span>;
 
   return (
-    <div className="project-modal" dir={isRTL ? 'rtl' : 'ltr'} role="dialog" aria-modal="true" aria-labelledby="project-title">
-      <button className="project-backdrop" aria-label={t.close} onClick={closeProjectModal} />
-      <section className="project-panel">
+    <dialog ref={dialog} className="project-modal" dir={isRTL ? 'rtl' : 'ltr'} aria-labelledby="project-title"
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClick={(event) => { if (event.target === dialog.current) close(); }}>
+      <div className="project-panel">
         <header className="project-header">
-          <div><p>{t.eyebrow}</p><h2 id="project-title">{t.title}</h2><span>{t.intro}</span></div>
-          <button ref={closeRef} className="project-close" onClick={closeProjectModal} aria-label={t.close}>×</button>
+          <h2 id="project-title">{t.title}</h2>
+          <button type="button" className="project-close" autoFocus onClick={close} aria-label={t.close}><FiX aria-hidden="true" /></button>
         </header>
-        {sent ? (
-          <div className="project-success"><h3>{t.successTitle}</h3><p>{t.successCopy}</p><button onClick={closeProjectModal}>{t.close}</button></div>
+        {draft ? (
+          <section className="project-success" ref={success} tabIndex={-1}>
+            <h3>{t.successTitle}</h3><p>{t.successCopy}</p><a href={draft}>{t.reopen}</a>
+          </section>
         ) : (
-          <form onSubmit={submit} className="project-form" noValidate>
-            <section className="project-context">
-              <h3>{t.context}</h3><p>{t.contextHint}</p>
-              <textarea name="change" rows="5" placeholder={t.placeholder} aria-invalid={Boolean(errors.change)} onChange={() => errors.change && setErrors((current) => ({ ...current, change: undefined }))} />
-              {errors.change && <small className="field-error">{errors.change}</small>}
-            </section>
-            <fieldset><legend>{t.help}</legend><ChoiceGroup options={t.serviceOptions} value={services} onChange={toggleService} multiple /></fieldset>
-            <fieldset className="project-contact"><legend>{t.contact}</legend><div className="project-contact-grid">
-              <label>{t.name}<input name="name" autoComplete="name" aria-invalid={Boolean(errors.name)} onChange={() => errors.name && setErrors((current) => ({ ...current, name: undefined }))} />{errors.name && <small className="field-error">{errors.name}</small>}</label>
-              <label>{t.company}<input name="company" autoComplete="organization" /></label>
-              <label>{t.email}<input name="email" type="email" dir="ltr" autoComplete="email" aria-invalid={Boolean(errors.email)} onChange={() => errors.email && setErrors((current) => ({ ...current, email: undefined }))} />{errors.email && <small className="field-error">{errors.email}</small>}</label>
-              <label>{t.phone}<input name="phone" type="tel" dir="ltr" autoComplete="tel" /></label>
-            </div></fieldset>
-            <fieldset><legend>{t.budget} <small>{locale === 'ar' ? '(اختياري)' : '(OPTIONAL)'}</small></legend><ChoiceGroup options={t.budgetOptions} value={budget} onChange={setBudget} /></fieldset>
-            <fieldset><legend>{t.timing} <small>{locale === 'ar' ? '(اختياري)' : '(OPTIONAL)'}</small></legend><ChoiceGroup options={t.timingOptions} value={timing} onChange={setTiming} /></fieldset>
-            <footer className="project-submit"><button type="submit">{t.submit} <span aria-hidden="true">↗</span></button><small>{t.reassurance}</small></footer>
+          <form onSubmit={submit} noValidate className="project-form">
+            <div className="project-field">
+              <label htmlFor="project-change">{t.context} *</label>
+              <textarea {...field('change', true)} rows={3} placeholder={t.placeholder} />
+              {error('change')}
+            </div>
+            <fieldset><legend>{t.help}</legend><Choices options={t.serviceOptions} value={services} onChange={toggleService} /></fieldset>
+            <fieldset>
+              <legend>{t.contact}</legend>
+              <div className="project-contact-grid">
+                {[['name', 'text', 'name'], ['company', 'text', 'organization'], ['email', 'email', 'email'], ['phone', 'tel', 'tel']].map(([name, type, autoComplete]) => {
+                  const required = name === 'name' || name === 'email';
+                  return <div key={name} className="project-field">
+                    <label htmlFor={'project-' + name}>{t[name]}{required ? ' *' : ''}</label>
+                    <input {...field(name, required)} type={type} autoComplete={autoComplete} dir={name === 'phone' || name === 'email' ? 'ltr' : undefined} />
+                    {error(name)}
+                  </div>;
+                })}
+              </div>
+            </fieldset>
+            <fieldset><legend>{t.budget} <span>({t.optional})</span></legend><Choices options={t.budgetOptions} value={budget} onChange={setBudget} /></fieldset>
+            <fieldset><legend>{t.timing} <span>({t.optional})</span></legend><Choices options={t.timingOptions} value={timing} onChange={setTiming} /></fieldset>
+            <div className="project-submit"><button type="submit">{t.submit}<FiArrowUpRight aria-hidden="true" /></button><p>{t.reassurance}</p></div>
           </form>
         )}
-      </section>
-    </div>
+      </div>
+    </dialog>
   );
+}
+
+export default function ProjectModal() {
+  const { lang, isModalOpen, closeProjectModal, activeChallenge } = useLanguage();
+  return isModalOpen ? <ProjectEnquiry lang={lang} close={closeProjectModal} challenge={activeChallenge} /> : null;
 }

@@ -87,7 +87,7 @@ export default function ProblemSolutionMatrix() {
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 500,
                     color: isSelected ? 'var(--color-brand-blue)' : 'var(--text-muted)',
                     padding: '0.2rem 0.55rem',
                     borderRadius: '6px',
@@ -134,7 +134,7 @@ export default function ProblemSolutionMatrix() {
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.8rem',
-                  fontWeight: 800,
+                  fontWeight: 500,
                   color: 'var(--color-brand-blue)',
                   backgroundColor: 'var(--color-brand-blue-light)',
                   padding: '0.3rem 0.65rem',
@@ -148,7 +148,7 @@ export default function ProblemSolutionMatrix() {
             <h3
               style={{
                 fontSize: '1.5rem',
-                fontWeight: 800,
+                fontWeight: 500,
                 color: 'var(--color-brand-ink)',
                 lineHeight: 1.25,
                 marginBottom: '1rem',

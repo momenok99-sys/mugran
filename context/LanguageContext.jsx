@@ -8,24 +8,15 @@ const LanguageContext = createContext();
 export function LanguageProvider({ children }) {
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const [lang, setLang] = useState(() => (pathname.startsWith('/ar') ? 'ar' : 'en'));
+  const [lang, setLang] = useState(() => (/^\/ar(?:\/|$)/.test(pathname) ? 'ar' : 'en'));
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeChallenge, setActiveChallenge] = useState(null);
 
   // Sync language with pathname
   useEffect(() => {
-    if (pathname.startsWith('/ar')) {
-      setLang('ar');
-      localStorage.setItem('mugran_lang', 'ar');
-    } else if (pathname.startsWith('/en')) {
-      setLang('en');
-      localStorage.setItem('mugran_lang', 'en');
-    } else {
-      const saved = localStorage.getItem('mugran_lang');
-      if (saved === 'ar' || saved === 'en') {
-        setLang(saved);
-      }
-    }
+    const routeLanguage = /^\/ar(?:\/|$)/.test(pathname) ? 'ar' : 'en';
+    setLang(routeLanguage);
+    localStorage.setItem('mugran_lang', routeLanguage);
   }, [pathname]);
 
   const toggleLang = useCallback(() => {
@@ -33,24 +24,13 @@ export function LanguageProvider({ children }) {
     setLang(next);
     localStorage.setItem('mugran_lang', next);
 
-    // Launch is English-only; the language switch opens the existing Arabic site.
-    if (pathname === '/launch') {
-      router.push(next === 'ar' ? '/ar' : '/');
-      return;
-    }
-
     // Compute target route
-    let purePath = pathname;
-    if (purePath.startsWith('/ar')) {
-      purePath = purePath.replace(/^\/ar/, '') || '/';
-    } else if (purePath.startsWith('/en')) {
-      purePath = purePath.replace(/^\/en/, '') || '/';
-    }
+    const purePath = pathname.replace(/^\/(ar|en)(?=\/|$)/, '') || '/';
 
     if (next === 'ar') {
       router.push(purePath === '/' ? '/ar' : `/ar${purePath}`);
     } else {
-      router.push(purePath === '/' ? '/en' : `/en${purePath}`);
+      router.push(purePath === '/' ? '/' : `/en${purePath}`);
     }
   }, [lang, pathname, router]);
 
@@ -71,15 +51,9 @@ export function LanguageProvider({ children }) {
   }, [lang, isRTL]);
 
   const openProjectModal = useCallback((preselectedChallenge = null) => {
-    if (pathname === '/launch') {
-      window.dispatchEvent(new CustomEvent('mugran:launch-enquiry'));
-      return;
-    }
-    if (preselectedChallenge) {
-      setActiveChallenge(preselectedChallenge);
-    }
+    setActiveChallenge(typeof preselectedChallenge === 'string' ? preselectedChallenge : null);
     setIsModalOpen(true);
-  }, [pathname]);
+  }, []);
 
   const closeProjectModal = useCallback(() => {
     setIsModalOpen(false);

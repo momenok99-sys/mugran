@@ -1,6 +1,82 @@
 'use client';
+
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { contactSocialLinks as socials } from './socialLinks';
-import './MugranContactPage.css';
-export default function MugranContactPage(){const {isRTL}=useLanguage();const [sent,setSent]=useState(false);const ar=isRTL;const submit=e=>{e.preventDefault();const f=new FormData(e.currentTarget);const body=[`Name: ${f.get('name')}`,`Company: ${f.get('company')}`,`Email: ${f.get('email')}`,`Phone: ${f.get('phone')}`,`Need: ${f.get('need')}`,`Budget: ${f.get('budget')}`,`Timing: ${f.get('timing')}`,'',f.get('context')].join('\n');window.location.href=`mailto:info@mugranagency.com?subject=${encodeURIComponent(ar?'مشروع جديد عبر مُقرن':'New Mugran project')}&body=${encodeURIComponent(body)}`;setSent(true)};return <div className="contact-page" dir={ar?'rtl':'ltr'}><section className="contact-hero contact-shell"><h1>{ar?'ابدأ من\nالسؤال الصحيح.':'START WITH\nTHE RIGHT\nQUESTION.'}</h1><p>{ar?'احكِ لنا ما الذي تغيّر في عملك،\nوما الذي يحتاج السوق أن يراه بشكل مختلف.':'Tell us what changed in the business\nand what the market needs to see differently.'}</p></section><section className="contact-dubai contact-shell"><p>DUBAI, UAE</p><h2>{ar?'من دبي،\nإلى المنطقة.':'BASED IN DUBAI.\nWORKING ACROSS THE GCC.'}</h2><span>{ar?'مُقرن وكالة إبداعية مستقلة مقرها دبي، نعمل مع الشركات الطموحة في الإمارات والمنطقة.':'Mugran is an independent creative agency based in Dubai, UAE, working with ambitious businesses across the region.'}</span></section><section className="contact-form contact-shell"><div><p>{ar?'ما الذي يحتاج\nأن يتغيــــــــر؟':'WHAT NEEDS\nTO CHANGE?'}</p><span>{ar?'لا تحتاج إلى brief مكتمل. ابدأ بالمشكلة.':"You don't need to arrive with a perfect brief. Start with the problem."}</span></div><form onSubmit={submit}><label>{ar?'الاسم':'NAME'}<input name="name" required/></label><label>{ar?'الشركة':'COMPANY'}<input name="company" required/></label><label>{ar?'البريد':'EMAIL'}<input name="email" type="email" required/></label><label>{ar?'الهاتف':'PHONE'}<input name="phone" type="tel"/></label><label>{ar?'كيف نساعد؟':'WHAT DO YOU NEED?'}<select name="need"><option>Brand</option><option>Web</option><option>Creative</option><option>{ar?'لست متأكداً بعد':'Not sure yet'}</option></select></label><label>{ar?'الميزانية':'BUDGET'}<select name="budget"><option>AED 5–10k</option><option>AED 10–20k</option><option>AED 20–40k</option><option>AED 40k+</option><option>{ar?'لست متأكداً بعد':'Not sure yet'}</option></select></label><label>{ar?'التوقيت':'TIMING'}<input name="timing" placeholder={ar?'متى تريد البدء؟':'When would you like to start?'}/></label><label className="wide">{ar?'سياق المشروع':'PROJECT CONTEXT'}<textarea name="context" required rows="5" placeholder={ar?'أخبرنا بما تغيّر أو ما لا يعمل أو ما تريد تحقيقه.':"Tell us what changed, isn't working, or what you're trying to achieve."}/></label><button type="submit">{ar?'ابدأ مشروعاً':'START A PROJECT'} <img src="/icons/arrow-up-right-01.svg" alt=""/></button>{sent&&<small>{ar?'فُتحت رسالة جاهزة في بريدك.':'A ready-to-send email has opened.'}</small>}</form></section><section className="contact-social contact-shell"><p>{ar?'تابع مُقرن':'FOLLOW MUGRAN'}</p>{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Mugran on ${name}`}><span>{name}</span><img src="/icons/arrow-up-right-01.svg" alt=""/></a>)}<a className="contact-email" href="mailto:info@mugranagency.com">info@mugranagency.com</a></section></div>}
+import { businessIdentity } from '../lib/businessIdentity';
+import { Arrow } from './EditorialPage';
+import { InnerEditorial, EditorialTitle } from './InnerEditorial';
+import { GlassImage } from './LiquidGlass';
+
+const copy = {
+  en: {
+    title: ['Tell us what', "you're imagining."],
+    intro: 'Tell us what you’re working on and where you’d like the studio to help.',
+    direct: 'Get in touch',
+    location: 'Dubai, United Arab Emirates',
+    whatsapp: 'Message us on WhatsApp',
+    labels: { name: 'Your name', company: 'Company', email: 'Email', phone: 'Phone (optional)', need: 'How can we help?', budget: 'Budget', timing: 'Timing (optional)', context: 'Tell us about the project' },
+    services: ['Brand identity', 'Creative direction', 'Website design', 'UX/UI', 'Campaign production', 'Long-term creative partnership'],
+    unsure: 'Still deciding',
+    send: 'Open email draft',
+    subject: 'New Mugran project',
+    status: 'Your note is ready to send in your email app.',
+  },
+  ar: {
+    title: ['أخبرنا عمّا', 'تتخيّله.'],
+    intro: 'أخبرنا بما تعمل عليه وكيف يمكن لاستوديو مُقرن أن يساعدك.',
+    direct: 'تواصل معنا',
+    location: 'دبي، الإمارات العربية المتحدة',
+    whatsapp: 'راسلنا على واتساب',
+    labels: { name: 'اسمك', company: 'الشركة', email: 'البريد الإلكتروني', phone: 'الهاتف (اختياري)', need: 'كيف نساعدك؟', budget: 'الميزانية', timing: 'موعد البدء (اختياري)', context: 'أخبرنا عن المشروع' },
+    services: ['الهوية البصرية', 'التوجيه الإبداعي', 'تصميم المواقع', 'تجربة المستخدم وواجهاته', 'إنتاج الحملات', 'شراكة إبداعية طويلة الأمد'],
+    unsure: 'لم أحدّد بعد',
+    send: 'افتح مسوّدة البريد',
+    subject: 'مشروع جديد عبر مُقرن',
+    status: 'رسالتك جاهزة للإرسال من تطبيق البريد.',
+  },
+};
+
+export default function MugranContactPage() {
+  const { lang } = useLanguage();
+  const t = copy[lang];
+  const [opened, setOpened] = useState(false);
+  const { email, whatsapp } = businessIdentity;
+
+  function submit(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const body = Object.entries(t.labels).filter(([key]) => fields.get(key))
+      .map(([key, label]) => `${label}: ${fields.get(key)}`).join('\n');
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
+  }
+
+  return (
+    <InnerEditorial variant="contact">
+      <header className="folio-shell inner-hero contact-opening"><EditorialTitle lines={t.title} /><p>{t.intro}</p></header>
+      <section className="folio-shell folio-contact">
+        <div className="folio-contact-info">
+          <h2>{t.direct}</h2>
+          <p>{t.location}</p>
+          <a href={`mailto:${email}`} dir="ltr">{email}</a>
+          <a href={whatsapp.url} target="_blank" rel="noopener noreferrer">{t.whatsapp} <Arrow /></a>
+          <GlassImage object="envelope" className="contact-glass" />
+        </div>
+        <form onSubmit={submit}>
+          <label>{t.labels.name}<input name="name" autoComplete="name" required /></label>
+          <label>{t.labels.company}<input name="company" autoComplete="organization" required /></label>
+          <label>{t.labels.email}<input name="email" type="email" dir="ltr" autoComplete="email" required /></label>
+          <label>{t.labels.phone}<input name="phone" type="tel" dir="ltr" autoComplete="tel" /></label>
+          <label>{t.labels.need}<select name="need">{[t.unsure, ...t.services].map(option => <option key={option}>{option}</option>)}</select></label>
+          <label>{t.labels.budget}<select name="budget">{[t.unsure, 'AED 5–10k', 'AED 10–20k', 'AED 20–40k', 'AED 40k+'].map(option => <option key={option}>{option}</option>)}</select></label>
+          <label className="folio-field-wide">{t.labels.timing}<input name="timing" /></label>
+          <label className="folio-field-wide">{t.labels.context}<textarea name="context" required rows={5} /></label>
+          <div className="folio-submit">
+            <button className="folio-button" type="submit">{t.send}<Arrow /></button>
+            {opened && <p role="status">{t.status}</p>}
+          </div>
+        </form>
+      </section>
+    </InnerEditorial>
+  );
+}

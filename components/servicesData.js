@@ -1,117 +1,62 @@
 export const serviceImages = {
-  brand: ['/images/services/1.png', '/images/services/2.png'],
-  web: ['/images/services/3.png', '/images/services/4.png'],
-  creative: ['/images/services/5.png', '/images/services/6.png'],
+  brand: ['identity-system', 'identity-layout'],
+  web: ['mobile-interface', 'digital-editorial'],
+  creative: ['fragrance-direction', 'fragrance-still'],
 };
 
 export const servicesCopy = {
-  en: {
-    figmaHero: {
-      title: 'BETTER TOGETHER.',
-      body: 'Your identity, digital presence, and creative campaigns should work as one connected experience.',
+  en: [
+    {
+      key: 'brand',
+      name: 'Brand identity',
+      body: 'We find what makes a business recognisable, then put it into words, type, colour and an identity your team can use.',
+      capabilities: ['Brand strategy and positioning', 'Naming and brand language', 'Visual identity', 'Packaging and print', 'Identity guidelines', 'Company profiles and presentations'],
+      when: ['Your business has outgrown its identity.', 'You are preparing to enter a new market.', 'Different teams present the same brand in different ways.'],
+      imageAlts: ['Cobalt identity cards over an open brand manual', 'Identity manual with examples of typography and page layout'],
     },
-    hero: {
-      title: 'WE SHAPE HOW BRANDS ARE EXPERIENCED.',
-      body: 'From brand identity to digital experiences and creative campaigns, we build the moments that make businesses impossible to overlook.',
+    {
+      key: 'web',
+      name: 'Web & digital',
+      body: 'We design and build bilingual websites and digital products around the people who use them, from their first visit to their next step.',
+      capabilities: ['Website design and development', 'User research and experience design', 'Interface design', 'Mobile and web applications', 'Landing pages', 'Product and SaaS interfaces'],
+      when: ['A new visitor struggles to understand what you offer.', 'Your Arabic experience feels like an afterthought.', 'The site makes enquiries harder than they need to be.'],
+      imageAlts: ['Mobile interface on a cobalt and silver surface', 'Digital publication layout with photography and editorial typography'],
     },
-    services: [
-      {
-        key: 'brand',
-        name: 'Brand',
-        title: 'MAKE THEM REMEMBER YOU.',
-        body: 'We build distinctive brand identities that turn businesses into brands people recognize, trust, and remember.',
-        capabilities: ['Brand Strategy', 'Visual Identity', 'Art Direction', 'Brand Systems', 'Packaging'],
-        link: 'Explore brand',
-        href: '/en/services/brand',
-        imageAlts: ['Cobalt and ivory identity system arranged as an editorial still life', 'Embossed brand identity details on tactile paper'],
-      },
-      {
-        key: 'web',
-        name: 'Web & Digital Experiences',
-        title: 'WEB & DIGITAL EXPERIENCES',
-        body: 'We design and build distinctive websites, digital platforms, and intuitive application experiences that connect brands with people.',
-        capabilities: ['Website Design', 'Website Development', 'UX/UI Design', 'Mobile App Design', 'Web Applications', 'Landing Pages', 'Interactive Digital Experiences'],
-        link: 'Explore web',
-        href: '/en/services/web',
-        imageAlts: ['Editorial website experience shown on a dark studio monitor', 'Responsive website interface details across layered screens'],
-      },
-      {
-        key: 'creative',
-        name: 'Creative',
-        title: 'IDEAS WORTH LOOKING AT.',
-        body: 'From campaign concepts to cinematic product visuals, we create work that gives brands something worth talking about.',
-        capabilities: ['Creative Direction', 'Product Campaigns', 'CGI & AI-Assisted Visuals', 'Motion', 'Launch Content'],
-        link: 'Explore creative',
-        href: '/en/services/creative',
-        imageAlts: ['Cinematic cobalt glass product campaign on black stone', 'Abstract cobalt glass campaign detail intersecting water and fabric'],
-      },
-    ],
-    connected: {
-      title: 'Where ideas become experiences.',
-      body: 'Strategy, creativity, and technology working as one. We turn ambitious thinking into meaningful brand experiences.',
+    {
+      key: 'creative',
+      name: 'Creative direction',
+      body: 'We shape the idea behind a campaign, then direct the imagery, motion and launch material that carry it into the world.',
+      capabilities: ['Campaign concepts', 'Art direction', 'AI-powered creative production', 'Product imagery and CGI', 'Motion design', 'Marketing and growth', 'Launch campaigns'],
+      when: ['A new product needs a launch concept.', 'Your campaign assets pull in different directions.', 'You want to show a familiar product in a fresh light.'],
+      imageAlts: ['A set of blue fragrance bottles arranged on reflective stone', 'Blue fragrance bottle nestled in a folded dark material'],
     },
-    cta: {
-      title: "LET'S MAKE SOMETHING MATTER.",
-      body: "Tell us what you're building. We'll help shape what's next.",
-      button: 'START A PROJECT',
+  ],
+  ar: [
+    {
+      key: 'brand',
+      name: 'الهوية البصرية',
+      body: 'نحدّد ما يميّز شركتك، ثم نترجمه إلى لغة وخطوط وألوان وهوية يستطيع فريقك استخدامها كل يوم.',
+      capabilities: ['استراتيجية العلامة وتموضعها', 'التسمية ولغة العلامة', 'تصميم الهوية البصرية', 'العبوات والمطبوعات', 'دليل استخدام الهوية', 'ملفات الشركات والعروض'],
+      when: ['تطوّرت شركتك وأصبحت هويتها قديمة.', 'تستعد لدخول سوق جديد.', 'تختلف طريقة تقديم علامتك من فريق إلى آخر.'],
+      imageAlts: ['بطاقات هوية زرقاء فوق دليل مطبوع للعلامة', 'صفحات من دليل الهوية تعرض الخطوط وتنسيق المحتوى'],
     },
-  },
-  ar: {
-    figmaHero: {
-      title: 'معاً نصنع الأفضل.',
-      titleDisplay: 'معـاً نصنع الأفضـل.',
-      body: 'يجب أن تعمل هويتك وحضورك الرقمي وحملاتك الإبداعية كتجربة واحدة مترابطة.',
+    {
+      key: 'web',
+      name: 'المواقع والتجارب الرقمية',
+      body: 'نصمّم ونطوّر مواقع ومنتجات رقمية بالعربية والإنجليزية حول احتياجات من يستخدمها، من الزيارة الأولى إلى الخطوة التالية.',
+      capabilities: ['تصميم المواقع وتطويرها', 'أبحاث المستخدم وتصميم التجربة', 'تصميم الواجهات', 'تطبيقات الويب والجوال', 'صفحات الهبوط', 'واجهات المنتجات والمنصات'],
+      when: ['يصعب على الزائر الجديد فهم ما تقدّمه.', 'تحتاج النسخة العربية من الموقع إلى عناية أكبر.', 'يواجه عملاؤك صعوبة في الوصول إليك عبر الموقع.'],
+      imageAlts: ['واجهة تطبيق جوال على سطح أزرق وفضّي', 'تصميم مجلة رقمية يجمع الصور وخطوط العناوين'],
     },
-    hero: {
-      title: 'نصوغ كيف تعيش الناس تجربة علامتك.',
-      titleDisplay: 'نصـوغ كيف تعيش الناس تجربـة علامتك.',
-      body: 'من الهوية إلى التجارب الرقمية والحملات الإبداعية، نصنع اللحظات التي تجعل حضور شركتك عصياً على التجاهل.',
+    {
+      key: 'creative',
+      name: 'التوجيه الإبداعي',
+      body: 'نطوّر فكرة الحملة، ثم نوجّه الصور والحركة ومواد الإطلاق التي ستقدّمها للجمهور.',
+      capabilities: ['ابتكار أفكار الحملات', 'التوجيه الفني', 'الإنتاج الإبداعي بالذكاء الاصطناعي', 'صور المنتجات والتصوير ثلاثي الأبعاد', 'تصميم الحركة', 'التسويق والنمو', 'حملات الإطلاق'],
+      when: ['يحتاج منتج جديد إلى فكرة إطلاق.', 'تبدو مواد الحملة متباعدة بصرياً.', 'تريد تقديم منتج مألوف من زاوية جديدة.'],
+      imageAlts: ['مجموعة زجاجات عطر زرقاء على حجر لامع', 'زجاجة عطر زرقاء بين طيّات داكنة'],
     },
-    services: [
-      {
-        key: 'brand',
-        name: 'العلامة',
-        title: 'اجعلهم يتذكرونك.',
-        titleDisplay: 'اجعلهم يتذكـرونك.',
-        body: 'نبني هويات مميزة تحوّل الشركات إلى علامات يعرفها الناس، ويثقون بها، ويتذكرونها.',
-        capabilities: ['استراتيجية العلامة', 'الهوية البصرية', 'التوجيه الفني', 'أنظمة العلامة', 'تصميم العبوات'],
-        link: 'استكشف العلامة',
-        href: '/ar/services/brand',
-        imageAlts: ['نظام هوية بالأزرق والعاجي في تكوين تحريري', 'تفاصيل هوية بارزة على ورق فاخر'],
-      },
-      {
-        key: 'web',
-        name: 'الويب والتجارب الرقمية',
-        title: 'الويب والتجارب الرقمية',
-        titleDisplay: 'الويب والتجـارب الرقميـة',
-        body: 'نصمّم ونطوّر مواقع إلكترونية وتجارب رقمية وتطبيقات سهلة الاستخدام، تربط العلامات التجارية بجمهورها وتحوّل الأفكار إلى تجارب فعّالة.',
-        capabilities: ['تصميم المواقع الإلكترونية', 'تطوير المواقع الإلكترونية', 'تصميم تجربة وواجهة المستخدم', 'تصميم تطبيقات الجوال', 'تطبيقات الويب', 'صفحات الهبوط', 'التجارب الرقمية التفاعلية'],
-        link: 'استكشف الويب',
-        href: '/ar/services/web',
-        imageAlts: ['تجربة موقع تحريرية على شاشة في استوديو داكن', 'تفاصيل واجهة موقع متجاوبة على شاشات متراكبة'],
-      },
-      {
-        key: 'creative',
-        name: 'الإبداع',
-        title: 'أفكار تستحق أن تُرى.',
-        titleDisplay: 'أفكـار تستحق أن تُرى.',
-        body: 'من مفاهيم الحملات إلى الصور السينمائية للمنتجات، نصنع عملاً يمنح العلامات ما يستحق الحديث عنه.',
-        capabilities: ['التوجيه الإبداعي', 'حملات المنتجات', 'صور CGI والذكاء الاصطناعي', 'الموشن', 'محتوى الإطلاق'],
-        link: 'استكشف الإبداع',
-        href: '/ar/services/creative',
-        imageAlts: ['حملة سينمائية لمنتج زجاجي أزرق على حجر أسود', 'تفصيل تجريدي لحملة تجمع الزجاج الأزرق والماء والقماش'],
-      },
-    ],
-    connected: {
-      title: 'حيث تتحول الأفكار إلى تجارب.',
-      titleDisplay: 'حيث تتحـول الأفكـار إلى تجـارب.',
-      body: 'الاستراتيجية والإبداع والتقنية تعمل كمنظومة واحدة. نحوّل التفكير الطموح إلى تجارب ذات معنى للعلامات.',
-    },
-    cta: {
-      title: 'لنصنع شيئاً له أثر.',
-      titleDisplay: 'لنصنع شيئـاً له أثـر.',
-      body: 'أخبرنا بما تبنيه، وسنساعدك على صياغة الخطوة التالية.',
-      button: 'ابدأ مشروعاً',
-    },
-  },
+  ],
 };
+
+export const serviceArt = (key, index) => `/images/studio/${serviceImages[key][index]}.jpg`;

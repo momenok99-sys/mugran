@@ -58,7 +58,7 @@ export default function Error({ error, reset }) {
         <h2
           style={{
             fontSize: '1.75rem',
-            fontWeight: 800,
+            fontWeight: 500,
             marginBottom: '0.75rem',
             color: '#0B1136',
           }}
@@ -86,7 +86,7 @@ export default function Error({ error, reset }) {
               padding: '10px 24px',
               borderRadius: '4px',
               fontSize: '15px',
-              fontWeight: 700,
+              fontWeight: 500,
               cursor: 'pointer',
               transition: 'background-color 0.2s ease',
             }}
@@ -104,7 +104,7 @@ export default function Error({ error, reset }) {
               padding: '10px 24px',
               borderRadius: '4px',
               fontSize: '15px',
-              fontWeight: 600,
+              fontWeight: 500,
               display: 'inline-block',
             }}
           >

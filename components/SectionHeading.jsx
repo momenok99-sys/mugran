@@ -40,7 +40,7 @@ export default function SectionHeading({
         <h2
           style={{
             fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            fontWeight: 800,
+            fontWeight: 500,
             lineHeight: isRTL ? 1.35 : 1.08,
             letterSpacing: isRTL ? 'normal' : '-0.035em',
             color: 'var(--color-brand-ink)',

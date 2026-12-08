@@ -5,7 +5,6 @@ import Navbar from '../components/Navbar';
 import ProjectModal from '../components/ProjectModal';
 import Footer from '../components/Footer';
 import SiteIntro from '../components/SiteIntro';
-import BackToTop from '../components/BackToTop';
 import { getPageMetadata, getPageSchema, getRouteInfo } from '../lib/seo';
 
 export function generateMetadata() {
@@ -27,9 +26,8 @@ export default function RootLayout({ children }) {
           <SiteIntro />
           <Navbar />
           <ProjectModal />
-          <main style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden' }}>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
-          <BackToTop />
         </LanguageProvider>
       </body>
     </html>

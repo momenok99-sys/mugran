@@ -1,5 +1,5 @@
-import MugranStudio from '../components/MugranStudio';
+import StudioHome from '../components/StudioHome';
 
 export default function HomePage() {
-  return <MugranStudio page="home" />;
+  return <StudioHome />;
 }

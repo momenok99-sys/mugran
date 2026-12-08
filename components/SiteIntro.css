@@ -4,7 +4,11 @@
   inset: 0;
   overflow: hidden;
   background: #090a0c;
+  pointer-events: none;
 }
+
+.site-intro:has(~ .mg-header :focus-visible),
+.site-intro:has(~ main :focus-visible) { visibility: hidden; }
 
 .site-intro-statement-layer,
 .site-intro-blue {
@@ -51,6 +55,7 @@
 .site-intro-blue {
   z-index: 2;
   background: #2A4A9F;
+  transform: translateY(100%);
   will-change: transform;
 }
 

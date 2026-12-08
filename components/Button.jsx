@@ -31,7 +31,7 @@ export default function Button({
     alignItems: 'center',
     justifyContent: 'center',
     gap: '12px',
-    fontWeight: 700,
+    fontWeight: 500,
     borderRadius: '40px', // Sophisticated pill curvature
     textDecoration: 'none',
     transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',

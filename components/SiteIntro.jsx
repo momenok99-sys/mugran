@@ -9,6 +9,7 @@ const introCopy = {
   en: ['WE', 'THINK', 'BEFORE', 'WE', 'MAKE.'],
   ar: 'نفكر قبل أن نصنــــــــع.',
 };
+const introSessionKey = 'mugran-editorial-intro-v1';
 
 export default function SiteIntro() {
   const { isRTL } = useLanguage();
@@ -18,25 +19,32 @@ export default function SiteIntro() {
   const words = locale === 'ar' ? [introCopy.ar] : introCopy.en;
 
   useEffect(() => {
-    if (sessionStorage.getItem('mugran-intro')) return;
-    sessionStorage.setItem('mugran-intro', '1');
+    try {
+      if (sessionStorage.getItem(introSessionKey)) return;
+      sessionStorage.setItem(introSessionKey, '1');
+    } catch {
+      // The intro can still play when storage is unavailable.
+    }
     setVisible(true);
   }, []);
 
   useEffect(() => {
     if (!visible || !root.current) return undefined;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) {
       const clear = window.setTimeout(() => setVisible(false), 220);
       return () => window.clearTimeout(clear);
     }
 
+    const deadline = window.setTimeout(() => setVisible(false), 6500);
+    const reduceMotion = () => { if (motion.matches) setVisible(false); };
+    motion.addEventListener('change', reduceMotion);
     const ctx = gsap.context(() => {
       const statement = '.site-intro-statement';
       const wordNodes = gsap.utils.toArray('.site-intro-word');
       const blue = '.site-intro-blue';
       const logo = '.site-intro-logo';
-      const intro = '.site-intro';
+      const intro = root.current;
       const website = document.querySelector('main');
       const tl = gsap.timeline({ defaults: { overwrite: 'auto' }, onComplete: () => setVisible(false) });
 
@@ -58,11 +66,16 @@ export default function SiteIntro() {
         tl.to(intro, { yPercent: -100, duration: .98, ease: 'power4.inOut' });
       }
     }, root);
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(deadline);
+      motion.removeEventListener('change', reduceMotion);
+      ctx.revert();
+      gsap.core.globals().ScrollTrigger?.refresh(true);
+    };
   }, [visible]);
 
   if (!visible) return null;
-  return <div ref={root} className="site-intro" aria-label="Mugran intro">
+  return <div ref={root} className="site-intro" aria-hidden="true">
     <div className="site-intro-statement-layer">
       <p className={`site-intro-statement site-intro-statement--${locale}`} dir={isRTL ? 'rtl' : 'ltr'}>
         {words.map((word, index) => <span className="site-intro-word" key={`${word}-${index}`}>{word}</span>)}

@@ -122,7 +122,7 @@ export default function CustomCursor() {
           alignItems: 'center',
           justifyContent: 'center',
           fontSize: '0.68rem',
-          fontWeight: 700,
+          fontWeight: 500,
           letterSpacing: '0.1em',
           pointerEvents: 'none',
           zIndex: 9998,
