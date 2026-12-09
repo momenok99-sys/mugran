@@ -1,0 +1,31 @@
+.film-watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "player title" "player details";
+  gap: 16px clamp(24px, 5vw, 84px);
+  align-content: center;
+  padding-block: clamp(24px, 4vw, 64px);
+}
+.film-watch h1 {
+  grid-area: title;
+  align-self: end;
+  font-size: clamp(2.2rem, 4.2vw, 5rem);
+  line-height: var(--leading-display);
+}
+.film-watch video {
+  grid-area: player;
+  display: block;
+  justify-self: center;
+  max-width: 100%;
+  height: min(72svh, 780px);
+  object-fit: contain;
+  background: #080a10;
+  border-radius: var(--media-radius);
+}
+.film-watch-details { grid-area: details; }
+.film-watch-details p { max-width: 42ch; margin-block-end: 1em; }
+.film-watch video:focus-visible { outline: 3px solid var(--folio-blue); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .film-watch-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "player" "details"; }
+  .film-watch video { height: min(60svh, 560px); }
+}

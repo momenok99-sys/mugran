@@ -178,7 +178,7 @@ export function CampaignPage({ project, lang }) {
         </section>
         {project.film && (
           <section className="folio-shell campaign-film" aria-labelledby="campaign-film-title">
-            <h2 id="campaign-film-title">{t.film}</h2>
+            <h2 id="campaign-film-title"><Link href={`${routeFor(lang, project)}/film`} aria-label={project.film.title[lang]}>{t.film}</Link></h2>
             <div className="campaign-film-frame" data-inner-reveal>
               <ViewportFilm {...project.film} poster={project.visuals[0].src} label={`${project.title[lang]} · ${t.film}`} />
             </div>

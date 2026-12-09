@@ -8,13 +8,13 @@ import SiteIntro from '../components/SiteIntro';
 import { getPageMetadata, getPageSchema, getRouteInfo } from '../lib/seo';
 
 export function generateMetadata() {
-  return getPageMetadata(headers().get('x-mugran-pathname') || '/');
+  return getPageMetadata(headers().get('x-mugran-pathname') || '');
 }
 
 export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 5 };
 
 export default function RootLayout({ children }) {
-  const pathname = headers().get('x-mugran-pathname') || '/';
+  const pathname = headers().get('x-mugran-pathname') || '';
   const { language } = getRouteInfo(pathname);
   const schema = getPageSchema(pathname);
 
